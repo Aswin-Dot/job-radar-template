@@ -1,0 +1,1 @@
+Fill in profile.matching first (see adapters/setup-profile.md).
