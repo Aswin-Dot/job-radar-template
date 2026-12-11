@@ -1,0 +1,5 @@
+{
+  "rule": "A skill earns a row only if it shows up across several target roles (3+ posts) AND moves the person toward their target titles. Single-company wishlists go under 'Skip for now'.",
+  "note": "Agent-owned content; the person's progress on each skill lives in tracking.json (skills).",
+  "skills": []
+}

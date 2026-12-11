@@ -1,0 +1,98 @@
+{
+  "note": "Channels, rates and outreach templates. Make them yours (or let adapters/setup-profile.md do it). Your progress on each channel lives in tracking.json (channels).",
+  "channels": [
+    {
+      "id": "warm-network",
+      "channel": "Warm network (ex-colleagues, communities)",
+      "priority": "This week",
+      "action": "One 'I'm looking' post + 20 direct messages",
+      "why": "Warm intros convert far better than cold",
+      "where": []
+    },
+    {
+      "id": "yc-profile",
+      "channel": "YC Work at a Startup profile",
+      "priority": "This week",
+      "action": "Publish a profile with your target titles and remote preference",
+      "why": "Founders source here first",
+      "where": [
+        "https://www.workatastartup.com"
+      ]
+    },
+    {
+      "id": "hn-who-is-hiring",
+      "channel": "HN 'Who is hiring' (monthly thread)",
+      "priority": "This week",
+      "action": "Search your target title + Remote; reply to the top 10",
+      "why": "Founder-posted roles, many remote",
+      "where": [
+        "https://hnhiring.com"
+      ]
+    },
+    {
+      "id": "funded-outreach",
+      "channel": "Funded-startup outreach (Pipeline)",
+      "priority": "Ongoing",
+      "action": "10–15 founder messages a week, each with one specific observation",
+      "why": "Catches teams right after they raise",
+      "where": []
+    },
+    {
+      "id": "vc-job-boards",
+      "channel": "VC portfolio job boards",
+      "priority": "This week",
+      "action": "Filter for your target role, remote; check twice a week",
+      "why": "Funded companies post roles here first",
+      "where": []
+    },
+    {
+      "id": "vc-talent-partners",
+      "channel": "VC talent partners",
+      "priority": "Next 2 weeks",
+      "action": "Write to the talent teams at 5 funds",
+      "why": "One chat can reach many portfolio companies",
+      "where": []
+    }
+  ],
+  "rateTiers": [
+    {
+      "tier": "Floor",
+      "hourlyUSD": null,
+      "yearlyUSD": null,
+      "whenToUse": "EDIT ME: the lowest you'll accept"
+    },
+    {
+      "tier": "Standard quote",
+      "hourlyUSD": null,
+      "yearlyUSD": null,
+      "whenToUse": "EDIT ME: your default ask"
+    },
+    {
+      "tier": "Lead / founding quote",
+      "hourlyUSD": null,
+      "yearlyUSD": null,
+      "whenToUse": "EDIT ME: owning the product end to end or leading others"
+    }
+  ],
+  "rateNote": "Contract offers are judged on the hourly rate and full-time offers on yearly salary.",
+  "templates": [
+    {
+      "id": "founder-note-after-raise",
+      "template": "Founder note after a raise",
+      "useFor": "Pipeline companies with no open role",
+      "message": "Hi [name], I tried [product] and noticed [one specific observation + what I'd change]. [One proof point]. If you're growing the team after the raise, could we talk for 15 minutes? Proof: [one link]"
+    },
+    {
+      "id": "reply-to-open-role",
+      "template": "Reply to an open role",
+      "useFor": "Pipeline rows with a job link",
+      "message": "Hi [name], applying for [role]. Most relevant: [one result that matches the role]. Here's what I'd ship in my first 30 days: [2–3 bullets]. Portfolio: [link]"
+    },
+    {
+      "id": "contract-trial-offer",
+      "template": "Contract / trial offer",
+      "useFor": "Teams with a backlog right after raising",
+      "message": "Hi [name], if [v2 / rebuild / launch] is on the list after the raise, I can take it on as a fixed 4–6 week contract: [deliverable]. If it works out, we can talk full-time."
+    }
+  ]
+}

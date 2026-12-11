@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Job Radar</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="theme-color" content="#2f5bd3">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><img src="favicon.svg" alt="" width="24" height="24"> Job Radar</div>
+    <div class="source" id="source">Not connected</div>
+    <div class="actions">
+      <button id="btn-refresh" class="ghost" title="Fetch the latest data from your repo: new research from the scheduled runs, and changes made from another device. It does not run new research.">Reload data</button>
+      <button id="btn-settings" class="ghost">Connect</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="pipeline" class="on">Pipeline</button>
+    <button data-tab="followups">Follow-ups <span class="count" id="fu-count"></span></button>
+    <button data-tab="parked">Parked</button>
+    <button data-tab="skills">Skills</button>
+    <button data-tab="playbook">Playbook</button>
+    <button data-tab="profile">Profile</button>
+  </nav>
+
+  <main id="main">
+    <section class="empty" id="welcome">
+      <h1>Your job hunt, in one portable place</h1>
+      <p>Data lives as JSON files in your own private GitHub repo. Any AI tool can research and update it; this page is how you read it and track your outreach.</p>
+      <div class="row">
+        <button id="btn-welcome-connect">Connect a GitHub repo</button>
+        <label class="file-btn">Open data files from disk<input type="file" id="file-input" accept=".json,application/json" multiple hidden></label>
+      </div>
+      <p class="muted small">Opening files from disk works offline; your changes are saved by downloading <code>tracking.json</code>.</p>
+    </section>
+  </main>
+
+  <div class="savebar" id="savebar" hidden>
+    <span id="save-msg">Unsaved changes</span>
+    <button id="btn-discard" class="ghost">Discard</button>
+    <button id="btn-save">Save</button>
+  </div>
+
+  <dialog id="settings">
+    <form method="dialog" id="settings-form">
+      <h2>Connect your data repo</h2>
+      <p class="muted small">Use a <strong>fine-grained</strong> GitHub token limited to this one repository, with <em>Contents: read and write</em>. It is stored only in this browser.</p>
+      <label>Owner <input name="owner" required placeholder="your-github-username" autocomplete="off"></label>
+      <label>Repository <input name="repo" required placeholder="job-radar" autocomplete="off"></label>
+      <label>Branch <input name="branch" value="main" autocomplete="off"></label>
+      <label>Data folder <input name="dir" value="data" autocomplete="off"></label>
+      <label>Token <input name="token" type="password" required placeholder="github_pat_…" autocomplete="off"></label>
+      <div class="row end">
+        <button value="forget" class="ghost danger" id="btn-forget" formnovalidate>Forget this device</button>
+        <button value="cancel" class="ghost" formnovalidate>Cancel</button>
+        <button value="save">Connect</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" hidden></div>
+
+  <script src="../lib/core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

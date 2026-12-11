@@ -1,0 +1,116 @@
+{
+  "note": "The single source of truth for who this tool works for. Replace every EDIT ME (or run adapters/setup-profile.md with an AI and let it interview you). Agents refuse to research while the name is still EDIT ME.",
+  "name": "EDIT ME",
+  "basedIn": "EDIT ME: city, country",
+  "workAuthorisation": "EDIT ME: e.g. 'Indian work authorisation only; no US visa'",
+  "targetTitles": [
+    "EDIT ME: e.g. Senior React Native Engineer",
+    "Founding Mobile Engineer"
+  ],
+  "coreStack": [
+    "EDIT ME: e.g. React Native",
+    "TypeScript"
+  ],
+  "mainStack": "EDIT ME: e.g. React Native / TypeScript",
+  "matching": {
+    "note": "Rules the app, validator and link guard read. roleKeywords: an open role's title must contain one (case-insensitive). locationTiers: best to worst, score 1-5, tone = chip colour (good, teal, info, warn, bad). payTiers: exactly 5 labels, best to worst; keep 'Unknown' and 'Below floor' last.",
+    "roleLabel": "EDIT ME: e.g. mobile / React Native",
+    "roleKeywords": [
+      "EDIT ME: e.g. react native",
+      "mobile",
+      "ios",
+      "android"
+    ],
+    "locationTiers": [
+      {
+        "label": "Remote worldwide",
+        "score": 5,
+        "tone": "good"
+      },
+      {
+        "label": "Home country: my city or remote",
+        "score": 4,
+        "tone": "teal"
+      },
+      {
+        "label": "Home country: other city",
+        "score": 3,
+        "tone": "info"
+      },
+      {
+        "label": "Remote, home country unconfirmed",
+        "score": 3,
+        "tone": "warn"
+      },
+      {
+        "label": "Unknown",
+        "score": 2,
+        "tone": "warn"
+      },
+      {
+        "label": "Other countries only",
+        "score": 1,
+        "tone": "bad"
+      }
+    ],
+    "payTiers": [
+      "At/above lead rate",
+      "At/above standard",
+      "At/above floor",
+      "Unknown",
+      "Below floor"
+    ]
+  },
+  "wantsInRole": "EDIT ME: what you want from the next role",
+  "geographyPriority": [
+    "EDIT ME: e.g. Remote worldwide (contractor or EOR is fine)",
+    "Home country: my city or remote"
+  ],
+  "dealBreakers": [
+    "Relocation abroad",
+    "Equity-only or unpaid",
+    "Company shut down",
+    "EDIT ME: add your own"
+  ],
+  "rates": {
+    "currency": "USD",
+    "floorHourly": 0,
+    "standardHourly": 0,
+    "leadHourly": 0,
+    "floorYearlyUSD": 0,
+    "standardYearlyUSD": 0,
+    "note": "EDIT ME: contract roles compare on the hourly rate, full-time on yearly salary"
+  },
+  "fullTimeBandLocal": "EDIT ME: e.g. 36–42 LPA",
+  "admissionRule": "Funding announced within the last 6 months (verify the year) OR a matching role is open / the company says it's hiring now. Roles abroad must accept people based in my country (explicitly, 'worldwide'/'anywhere', or via contractor/EOR); if unclear, mark the 'unconfirmed' location tier",
+  "stackRule": "If a company's open roles are in a different main stack, roleFit is at most 2 and the company goes to Parked. An unconfirmed stack goes in watchOuts as 'confirm the stack before pitching' with roleFit at most 3",
+  "activeListCap": 60,
+  "outreachCapacity": "10–15 messages a week",
+  "proofPoints": [
+    "EDIT ME: one line per concrete result (users, downloads, team led, revenue)",
+    "Portfolio: EDIT ME"
+  ],
+  "proofStillToBuild": [],
+  "sources": [
+    "Funding news for your markets (e.g. TechCrunch, Sifted, Inc42, BetaKit)",
+    "YC company job pages (ycombinator.com/companies/<co>/jobs)",
+    "VC portfolio job boards",
+    "Remote boards that show country eligibility: Himalayas, Remote OK, We Work Remotely, Wellfound (remote filter)",
+    "HN Who is hiring / hnhiring.com"
+  ],
+  "lastAutomatedRun": null,
+  "searchMarkets": [
+    "EDIT ME: e.g. US",
+    "UK",
+    "EU",
+    "India"
+  ],
+  "batch": {
+    "newPerRun": "Target 10-15 new open roles per run that pass the link guard and land in the pipeline. Search in rounds (AGENT.md task B step 4) until at least 10 are in, or maxRounds is reached",
+    "mix": "EDIT ME: e.g. roughly half home-country roles, half international remote",
+    "qualityBar": "Only live, specific job posts for the target role with roleFit 4-5, with a named contact, route in and opening angle. The target never lowers this bar: report the shortfall by market instead of padding",
+    "payRule": "Pay must be at or above the floor or unstated; anything below goes to Parked",
+    "maxRounds": 4
+  },
+  "capRule": "Keep at most 60 companies in the pipeline. When over, move the lowest-scoring entries whose status is still 'To research' or 'To reach out' to Parked ('below the cap'); never park anything you have contacted"
+}

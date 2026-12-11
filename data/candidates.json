@@ -1,0 +1,5 @@
+{
+  "note": "Agent-owned staging area. New open roles go here, never straight into pipeline.json. The link guard (GitHub Action) opens each jobUrl: live posts move to the pipeline, dead ones go to 'rejected' and Parked and can never be re-added. See AGENT.md task B.",
+  "companies": [],
+  "rejected": []
+}

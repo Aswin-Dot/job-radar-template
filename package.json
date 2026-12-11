@@ -1,0 +1,13 @@
+{
+  "name": "job-radar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A portable, AI-agnostic job-hunt tracker: JSON data in git, a static web app, and a spec any AI agent can follow.",
+  "scripts": {
+    "validate": "node scripts/validate.js",
+    "fix": "node scripts/validate.js --fix",
+    "links": "node scripts/validate.js --check-links",
+    "serve": "npx --yes serve -l 4321 ."
+  },
+  "engines": { "node": ">=18" }
+}

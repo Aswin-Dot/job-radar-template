@@ -1,0 +1,18 @@
+name: validate
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '30 3 * * 1,4'   # Mon + Thu, after the agent refresh: report dead links
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Validate data and scores
+        run: node scripts/validate.js
+      - name: Check links (report only)
+        if: github.event_name == 'schedule'
+        run: node scripts/validate.js --check-links || true

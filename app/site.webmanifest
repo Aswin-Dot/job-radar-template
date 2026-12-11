@@ -1,0 +1,13 @@
+{
+  "name": "Job Radar",
+  "short_name": "Job Radar",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#131312",
+  "theme_color": "#2f5bd3",
+  "icons": [
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}

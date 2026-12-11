@@ -1,0 +1,11 @@
+{
+  // Cloudflare deploy config. Serves ONLY the built app (./site = app/ + lib/). data/ is never uploaded:
+  // the app reads it from the private GitHub repo with the user's token.
+  "name": "job-radar",
+  "compatibility_date": "2026-11-01",
+  // No per-version preview links: older versions must never be reachable.
+  "preview_urls": false,
+  "workers_dev": true,
+  "build": { "command": "node scripts/build-site.js" },
+  "assets": { "directory": "./site", "not_found_handling": "404-page" }
+}

@@ -1,0 +1,5 @@
+{
+  "updated": null,
+  "note": "Agent-owned. Researched companies that pass the admission, stack and link rules in AGENT.md. 'score' is computed by scripts/validate.js; never type it by hand. The person's own status, follow-up dates and notes live in tracking.json.",
+  "companies": []
+}
