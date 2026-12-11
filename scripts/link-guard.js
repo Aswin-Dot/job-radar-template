@@ -32,7 +32,8 @@ async function check(url, title) {
     const html = (await r.text()).slice(0, 400000);
     const text = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
     if (DEAD_TEXT.test(text.slice(0, 20000))) return { status: 'dead', why: 'page says the post is closed or missing' };
-    const key = (title.match(core.TARGET_ROLE) || [title.split(/\s+/)[0]])[0];
+    // Broad titles (full-stack, product engineer) must still show the stack on the page.
+    const key = (title.match(core.TARGET_ROLE) || (core.BROAD_ROLE && core.BROAD_ROLE.test(title) ? (core.MATCHING.stackKeywords || ['react native']).slice(0, 1) : null) || [title.split(/\s+/)[0]])[0];
     if (!new RegExp(key.replace(/\s+/g, '\\s*'), 'i').test(text)) return { status: 'unverified', why: 'page loaded but does not mention "' + key + '"' };
     return { status: 'live', why: 'post loads and mentions the role' };
   } catch (e) { return { status: 'unverified', why: e.name === 'TimeoutError' ? 'timed out' : e.message }; }

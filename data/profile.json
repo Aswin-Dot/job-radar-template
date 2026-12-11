@@ -13,7 +13,7 @@
   ],
   "mainStack": "EDIT ME: e.g. React Native / TypeScript",
   "matching": {
-    "note": "Rules the app, validator and link guard read. roleKeywords: an open role's title must contain one (case-insensitive). locationTiers: best to worst, score 1-5, tone = chip colour (good, teal, info, warn, bad). payTiers: exactly 5 labels, best to worst; keep 'Unknown' and 'Below floor' last.",
+    "note": "Rules the app, validator and link guard read. roleKeywords: an open role's title must contain one (case-insensitive). locationTiers: best to worst, score 1-5, tone = chip colour (good, teal, info, warn, bad). payTiers: exactly 5 labels, best to worst; keep 'Unknown' and 'Below floor' last. broadTitleKeywords: wider titles (e.g. full-stack, product engineer) that also count when the post lists one of stackKeywords; the entry quotes that in stackEvidence. stackKeywords: the stack a post must mention. excludeCompanyPatterns: company names (regex) the job scout drops, e.g. staffing agencies. scout: how the job scout reads locations and local-currency pay.",
     "roleLabel": "EDIT ME: e.g. mobile / React Native",
     "roleKeywords": [
       "EDIT ME: e.g. react native",
@@ -59,8 +59,41 @@
       "At/above floor",
       "Unknown",
       "Below floor"
-    ]
+    ],
+    "broadTitleKeywords": [
+      "EDIT ME: e.g. full stack",
+      "product engineer"
+    ],
+    "stackKeywords": [
+      "EDIT ME: e.g. react native",
+      "expo"
+    ],
+    "excludeCompanyPatterns": [
+      "staffing",
+      "recruit",
+      "talent",
+      "outsourc",
+      "placement",
+      "manpower"
+    ],
+    "scout": {
+      "note": "How the job scout reads locations and pay. homePattern: words in a job's location that mean 'where I live' (country, region); homeCityPattern: my city; homeOtherCityPattern: other cities in my country. Roles placed anywhere else are dropped unless they say worldwide/anywhere. localPay: stated pay in local currency below floorPerYear is dropped (lakh: true reads '40 LPA' as 40 lakh). otherStackTitlePattern: titles to drop when they name a different stack. searchTerms: what job boards are searched for.",
+      "homePattern": "EDIT ME: e.g. \\bindia\\b|\\bapac\\b",
+      "homeCityPattern": "EDIT ME: e.g. bengaluru|bangalore",
+      "homeOtherCityPattern": "EDIT ME: e.g. hyderabad|pune|mumbai",
+      "localPay": {
+        "currencyPattern": "EDIT ME: e.g. inr|₹|lpa|lakh",
+        "floorPerYear": 0,
+        "lakh": false
+      },
+      "otherStackTitlePattern": "EDIT ME: e.g. flutter|xamarin",
+      "searchTerms": [
+        "EDIT ME: e.g. react native",
+        "mobile engineer"
+      ]
+    }
   },
+  "seniority": "EDIT ME: e.g. Senior, lead or founding roles first; mid-level (2-4+ years) also counts when pay meets the floor; never junior or intern",
   "wantsInRole": "EDIT ME: what you want from the next role",
   "geographyPriority": [
     "EDIT ME: e.g. Remote worldwide (contractor or EOR is fine)",
@@ -106,9 +139,9 @@
     "India"
   ],
   "batch": {
-    "newPerRun": "Target 10-15 new open roles per run that pass the link guard and land in the pipeline. Search in rounds (AGENT.md task B step 4) until at least 10 are in, or maxRounds is reached",
+    "newPerRun": "Target 25-30 new open roles per run that pass the link guard and land in the pipeline. Start from data/feed.json (live posts the job scout already filtered), then search for more. Keep going in rounds (AGENT.md task B step 4) until 25 are in or maxRounds is reached",
     "mix": "EDIT ME: e.g. roughly half home-country roles, half international remote",
-    "qualityBar": "Only live, specific job posts for the target role with roleFit 4-5, with a named contact, route in and opening angle. The target never lowers this bar: report the shortfall by market instead of padding",
+    "qualityBar": "Only live, specific job posts with roleFit 4-5: titles naming the target role, or broader titles whose post lists the stack (quoted in stackEvidence), at the seniority in profile.seniority, with a named contact, route in and opening angle. The target never lowers this bar: report the shortfall by market instead of padding",
     "payRule": "Pay must be at or above the floor or unstated; anything below goes to Parked",
     "maxRounds": 4
   },

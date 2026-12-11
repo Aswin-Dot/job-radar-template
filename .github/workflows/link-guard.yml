@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: data-writers
+  group: link-guard
   cancel-in-progress: false
 jobs:
   guard:

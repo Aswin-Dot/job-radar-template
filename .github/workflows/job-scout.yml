@@ -1,0 +1,39 @@
+name: job-scout
+# Pulls fresh mobile / React Native posts from job boards' and companies' own job APIs into data/feed.json.
+# Runs on GitHub's servers, which can reach every job site (research sessions often can't).
+on:
+  schedule:
+    - cron: '30 0 * * *'   # daily, 06:00 IST
+  push:
+    branches: [main]
+    paths: ['scripts/job-scout.js', 'data/sources.json', '.github/workflows/job-scout.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: job-scout
+  cancel-in-progress: false
+jobs:
+  scout:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Scout job posts
+        id: scout
+        # The log is committed with the feed so anyone (or any agent) can see what each source returned.
+        run: |
+          set -o pipefail
+          node scripts/job-scout.js 2>&1 | tee data/scout-log.txt || { echo "summary=scout failed, see data/scout-log.txt" >> "$GITHUB_OUTPUT"; }
+      - name: Commit feed
+        if: always()
+        run: |
+          git add -N data/ 2>/dev/null || true
+          if git diff --quiet -- data/; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/feed.json data/scout-log.txt 2>/dev/null || git add data/scout-log.txt
+          git commit -m "Job scout $(date -u +%F): ${{ steps.scout.outputs.summary }}"
+          git pull --rebase origin main && git push origin HEAD:main

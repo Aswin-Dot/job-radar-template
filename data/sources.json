@@ -1,0 +1,19 @@
+{
+  "note": "Where the job scout (scripts/job-scout.js, a GitHub Action) looks every day. Boards are searched with profile.matching.scout.searchTerms. ATS lists are companies whose own job board is read directly (slug = the part after the board's domain, e.g. jobs.lever.co/<slug>). The scout also watches every company board it finds on HN 'Who is hiring' and in your data. Agents add a company here whenever they find it hiring for your role on one of these systems.",
+  "maxAgeDays": 45,
+  "boards": [
+    "remotive",
+    "remoteok",
+    "himalayas",
+    "jobicy",
+    "workingnomads",
+    "weworkremotely",
+    "hn-whoishiring"
+  ],
+  "ats": {
+    "greenhouse": [],
+    "lever": [],
+    "ashby": [],
+    "workable": []
+  }
+}

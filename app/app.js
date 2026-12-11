@@ -3,6 +3,7 @@
   'use strict';
   const JR = window.JobRadar;
   const FILES = ['profile', 'pipeline', 'tracking', 'parked', 'skills', 'playbook'];
+  const OPTIONAL = ['feed']; // written by the job scout; the app works without it
   const CFG_KEY = 'jobradar.github';
   const $ = (s) => document.querySelector(s);
 
@@ -45,16 +46,18 @@
   async function loadGitHub(c) {
     const db = {}; const shas = {};
     await Promise.all(FILES.map(async (f) => { const j = await gh(c, 'GET', f + '.json'); shas[f] = j.sha; db[f] = JSON.parse(b64decode(j.content)); }));
+    await Promise.all(OPTIONAL.map(async (f) => { try { db[f] = JSON.parse(b64decode((await gh(c, 'GET', f + '.json')).content)); } catch (e) { db[f] = null; } }));
     return { db, shas, source: { kind: 'github', label: c.owner + '/' + c.repo + '@' + (c.branch || 'main') } };
   }
   async function loadSameOrigin() {
     const db = {};
     await Promise.all(FILES.map(async (f) => { const r = await fetch('../data/' + f + '.json', { cache: 'no-store' }); if (!r.ok) throw new Error('no data'); db[f] = await r.json(); }));
+    await Promise.all(OPTIONAL.map(async (f) => { try { const r = await fetch('../data/' + f + '.json', { cache: 'no-store' }); db[f] = r.ok ? await r.json() : null; } catch (e) { db[f] = null; } }));
     return { db, shas: {}, source: { kind: 'local', label: 'Data folder next to the app (read-only; Save downloads tracking.json)' } };
   }
   async function loadFiles(fileList) {
     const db = {};
-    for (const file of fileList) { const name = file.name.replace(/\.json$/, ''); if (FILES.includes(name)) db[name] = JSON.parse(await file.text()); }
+    for (const file of fileList) { const name = file.name.replace(/\.json$/, ''); if (FILES.includes(name) || OPTIONAL.includes(name)) db[name] = JSON.parse(await file.text()); }
     const missing = FILES.filter((f) => !db[f]);
     if (missing.length) throw new Error('Missing: ' + missing.map((m) => m + '.json').join(', '));
     return { db, shas: {}, source: { kind: 'files', label: 'Files opened from disk (Save downloads tracking.json)' } };
@@ -156,8 +159,9 @@
     if (!state.db) return;
     const due = JR.followUpsDue({ pipeline: state.db.pipeline, tracking: state.tracking });
     $('#fu-count').textContent = due.length || '';
+    $('#feed-count').textContent = (state.db.feed && state.db.feed.counts && state.db.feed.counts.new) || '';
     document.querySelectorAll('#tabs button').forEach((b) => b.classList.toggle('on', b.dataset.tab === state.tab));
-    const views = { pipeline: viewPipeline, followups: () => viewFollowups(due), parked: viewParked, skills: viewSkills, playbook: viewPlaybook, profile: viewProfile };
+    const views = { pipeline: viewPipeline, followups: () => viewFollowups(due), parked: viewParked, feed: viewFeed, skills: viewSkills, playbook: viewPlaybook, profile: viewProfile };
     const y = window.scrollY;
     $('#main').replaceChildren(views[state.tab](due));
     window.scrollTo(0, y);
@@ -274,6 +278,29 @@
           h('div', { class: 'td', 'data-l': 'Why parked' }, p.whyParked),
           h('div', { class: 'td', 'data-l': 'Revisit if' }, p.revisitIf),
           h('div', { class: 'td small', 'data-l': 'Checked' }, h('div', { class: 'muted' }, fmtDate(p.lastChecked)), linkList(p.sources))))));
+  }
+
+  // ---------- new posts (job scout feed) ----------
+  function viewFeed() {
+    const feed = state.db.feed;
+    if (!feed || !feed.jobs) return section('New posts', 'The job scout has not run yet. It pulls fresh ' + JR.MATCHING.roleLabel + ' posts from job sites every morning.');
+    const f = state.feedFilter || (state.feedFilter = { show: 'new', access: '' });
+    const accessOpts = [['', 'Anywhere I can work']].concat(Object.keys(feed.counts.byAccess || {}).map((a) => [a, a]));
+    const rows = feed.jobs.filter((j) => (f.show === 'all' || j.status === 'new') && (!f.access || j.workAccess === f.access));
+    const tone = (a) => JR.tierTone(a);
+    return section('New posts', 'Fresh ' + JR.MATCHING.roleLabel + ' posts pulled from job sites on ' + fmtDate(feed.updated) + ', already filtered for your stack, location and pay floor. '
+      + (feed.counts.new || 0) + ' are new to you. Each research run turns the best of these into full entries in your pipeline.',
+      h('div', { class: 'toolbar' },
+        select([['new', 'Only new to me'], ['all', 'All posts']], f.show, (v) => { f.show = v; render(); }, 'Show'),
+        select(accessOpts, f.access, (v) => { f.access = v; render(); }, 'Where')),
+      rows.length ? h('div', { class: 'table feed' },
+        h('div', { class: 'thead' }, h('span', {}, 'Role'), h('span', {}, 'Where'), h('span', {}, 'Pay'), h('span', {}, 'Posted · source')),
+        rows.map((j) => h('div', { class: 'tr' },
+          h('div', { class: 'td', 'data-l': 'Role' }, h('a', { href: j.url, target: '_blank', rel: 'noopener noreferrer', class: 'strong' }, j.title + ' ↗'), h('div', { class: 'muted' }, j.company + (j.status !== 'new' ? ' · ' + j.status : ''))),
+          h('div', { class: 'td', 'data-l': 'Where' }, chip(j.workAccess, tone(j.workAccess)), j.location ? h('div', { class: 'muted small' }, j.location) : null),
+          h('div', { class: 'td', 'data-l': 'Pay' }, j.pay || h('span', { class: 'muted' }, 'Not stated')),
+          h('div', { class: 'td small', 'data-l': 'Posted' }, fmtDate(j.postedOn || j.firstSeen), h('div', { class: 'muted' }, [j.source].concat(j.alsoOn || []).join(', '))))))
+        : h('p', { class: 'empty-note' }, 'Nothing new right now. Switch to “All posts” to see everything the scout found.'));
   }
 
   // ---------- skills ----------

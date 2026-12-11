@@ -162,6 +162,9 @@ ul.links li, .plain-list li { margin: 2px 0; }
 .td { min-width: 0; color: var(--ink-2); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .parked .thead, .parked .tr { grid-template-columns: 150px 1.3fr 1fr 220px; }
+.feed .thead, .feed .tr { grid-template-columns: minmax(0,1.6fr) 230px 160px 150px; }
+.feed a.strong { font-weight: 600; color: var(--ink); text-decoration: none; } .feed a.strong:hover { text-decoration: underline; }
+.section > .toolbar { margin-bottom: 12px; }
 .channels .thead, .channels .tr { grid-template-columns: 120px 1.6fr 1fr 150px; }
 .channels select { width: 100%; }
 .rates .thead, .rates .tr { grid-template-columns: 170px 80px 100px 120px 1fr; }
@@ -183,8 +186,8 @@ dialog .row { display: flex; gap: 8px; flex-wrap: wrap; } dialog .row.end { just
   .row-head { grid-template-columns: 52px minmax(0, 1fr) 20px; grid-template-areas: "score co chev" "where where where" "track track track"; row-gap: 10px; }
   .row-head .score { grid-area: score; } .row-head .co { grid-area: co; } .row-head .chev { grid-area: chev; }
   .row-head .where { grid-area: where; flex-direction: row; flex-wrap: wrap; } .row-head .track { grid-area: track; }
-  .parked .thead, .channels .thead, .rates .thead { display: none; }
-  .parked .tr, .channels .tr, .rates .tr { grid-template-columns: 1fr; gap: 6px; }
+  .parked .thead, .channels .thead, .rates .thead, .feed .thead { display: none; }
+  .parked .tr, .channels .tr, .rates .tr, .feed .tr { grid-template-columns: 1fr; gap: 6px; }
   .parked .td[data-l]:not(.strong)::before, .channels .td[data-l]::before, .rates .td[data-l]::before { content: attr(data-l); display: block; font-size: 11px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
   .rates .num { text-align: left; }
 }

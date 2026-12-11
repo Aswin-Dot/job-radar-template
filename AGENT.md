@@ -19,6 +19,8 @@ Never rely on memory for any of it. If the profile changes, follow the new profi
 | --- | --- | --- |
 | `data/profile.json` | person | Who this is for and the rules |
 | `data/pipeline.json` | agent | Researched companies that pass every rule (max = `activeListCap`) |
+| `data/feed.json` | job scout (Action) | Fresh live posts already filtered for the profile; read-only for agents |
+| `data/sources.json` | agent | Job boards and company ATS boards the scout reads daily; add to it, never remove |
 | `data/candidates.json` | agent | New open roles waiting for the link guard; `rejected` lists posts found dead |
 | `data/parked.json` | agent | Companies that failed a rule, with `revisitIf` |
 | `data/skills.json` | agent | Skills worth sharpening, filtered for the person's path |
@@ -56,8 +58,10 @@ company to the pipeline, add `"<id>": {"status": "To reach out", "followUpOn": n
 The pipeline holds two kinds of entry, and the validator enforces both (`node scripts/validate.js` fails otherwise):
 
 - **Open role** (`roleOpen: "Yes"`): there is a specific, live job post for the person's target role
-  (`profile.matching.roleLabel`). `roleTitle` must contain one of `profile.matching.roleKeywords` — a generic title
-  that doesn't name the target does not qualify, `jobUrl` must be the exact posting you opened and saw live (not a
+  (`profile.matching.roleLabel`). `roleTitle` must contain one of `profile.matching.roleKeywords`, **or** be a broader title from
+  `profile.matching.broadTitleKeywords` (e.g. full-stack, product engineer) whose post lists one of
+  `profile.matching.stackKeywords` — then quote that line of the post in `stackEvidence`. Any other generic title
+  does not qualify. Seniority follows `profile.seniority`; `jobUrl` must be the exact posting you opened and saw live (not a
   company careers page, a Wellfound role/company page, a search, or a board listing), and `roleFit` must be 4 or 5.
 - **Lead** (`roleOpen: "No"`): a company that just raised and says it is hiring, with no post yet. Keep leads few
   (at most 10 in the pipeline); they never count towards a batch target.
@@ -127,8 +131,16 @@ open or funded ≤6 months; else 1. Freshness = 1.0 if verified ≤14 days ago, 
 2. **Gate:** entries that now fail a rule (shut down, deal-breaker, stack rule, only role closed with no other hiring
    signal, or funded > 6 months ago without an open role) move to `parked.json` with the reason. Their
    `tracking.json` entry stays.
-3. **Find:** search news and job posts since `profile.lastAutomatedRun` across every market in
-   `profile.searchMarkets`, using `profile.sources`. Prefer posts naming the person's main stack or "product
+3. **Find — start with the feed.** `data/feed.json` is written every morning by the job scout
+   (`.github/workflows/job-scout.yml`), which reads job boards' and companies' own job APIs from GitHub's servers
+   and keeps only posts that pass the profile's role, stack, location, pay and freshness filters. Every job with
+   `status: "new"` is a live post you don't have yet: research those first (company, contact, route in, angle,
+   pay) — they are the cheapest roles to add. Skip consultancies, staffing agencies and recruiter posts unless the
+   profile allows them; say so in the report. `data/scout-log.txt` shows what each source returned and the near
+   misses. **Then search for more**, especially where the scout is weak (home-country product startups, YC and
+   VC-portfolio companies, founders' posts): news and job posts since `profile.lastAutomatedRun` across every
+   market in `profile.searchMarkets`, using `profile.sources`. Whenever a company you research has a Greenhouse,
+   Lever, Ashby or Workable job board, add its slug to `data/sources.json` so the scout watches it daily. Prefer posts naming the person's main stack or "product
    engineer". For roles outside the person's country (`profile.basedIn`), confirm someone based there can be hired
    (worldwide/anywhere, a country list that includes it, or contractor/EOR); roles limited to other countries' work
    rights or residents go to Parked.
@@ -141,8 +153,8 @@ open or funded ≤6 months; else 1. Freshness = 1.0 if verified ≤14 days ago, 
    b. `node scripts/validate.js --fix`; fix every error; commit and push.
    c. `node scripts/await-guard.js` — waits for the link guard and prints which roles were added, rejected or
       are still waiting.
-   d. Count roles added to the pipeline this run (across rounds). If below the target's minimum, start another
-      round with new searches (other markets, other `profile.sources`, other title wordings built from
+   d. Count roles added to the pipeline this run (across rounds). **Do not stop after one round** while the count is
+      below the target's minimum and rounds remain; start another round with new searches (other markets, other `profile.sources`, other title wordings built from
       `profile.matching.roleKeywords` and `profile.targetTitles`).
    Stop when the target is met or after `profile.batch.maxRounds` rounds. Never relax a rule to hit the target:
    a role that fails the role, stack, location, pay or link rules is not a role. If you finish short, the report

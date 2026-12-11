@@ -16,6 +16,12 @@ Set up my Job Radar repo (<OWNER>/<REPO>, branch main) for me.
      example titles that would pass and fail before saving.
    - locationTiers: rename the six tiers for my country and city, best to worst, keep scores and tones.
    - payTiers: five labels, best to worst, ending with "Unknown" and "Below floor".
+   - broadTitleKeywords and stackKeywords: wider titles that also count when the post lists my stack (e.g.
+     "full stack", "product engineer" with "react native"). Leave broadTitleKeywords empty to count only roleKeywords.
+   - scout: regexes for my country/region, my city and other cities in my country; my local-currency pay floor per
+     year; titles of other stacks to drop; and the search terms for job boards. Show me example locations that
+     would pass and fail.
+   - profile.seniority: which levels count (e.g. senior and mid-level, never junior).
 4. Rewrite data/playbook.json for me: rate tiers with my numbers, channels that fit my field, and message
    templates that use my proof points. Keep the same JSON shape.
 5. Run `node scripts/validate.js --fix`, fix every error, then commit "Set up my profile" and push to main.

@@ -1,7 +1,8 @@
 # Job Radar
 
-A job-hunt tracker you own. An AI researches live job posts and freshly funded startups for you twice a week, a
-GitHub Action throws out dead job links, and a small web app shows the list and tracks your outreach.
+A job-hunt tracker you own. A GitHub Action pulls fresh job posts for your role from job sites every morning, an AI
+researches the best of them (and freshly funded startups) twice a week, another Action throws out dead job links,
+and a small web app shows the list and tracks your outreach.
 
 - **Your data** is plain JSON in your own private GitHub repo (`data/`).
 - **The app** (`app/`) is a static page with no server and no analytics. It reads your repo with your own token,
@@ -10,10 +11,11 @@ GitHub Action throws out dead job links, and a small web app shows the list and 
   ChatGPT…). `data/profile.json` holds every rule, so nothing in the code is specific to one person.
 
 ```
-data/          profile · pipeline · candidates · parked · skills · playbook (agent)   tracking (you)
+data/          profile · pipeline · candidates · parked · skills · playbook · sources (agent)   tracking (you)
+               feed.json + scout-log.txt (written by the job scout)
 lib/core.js    scoring, enums, validation (shared by app, scripts, agents)
 app/           the web app
-scripts/       validate.js · link-guard.js · await-guard.js · build-site.js
+scripts/       validate.js · job-scout.js · link-guard.js · await-guard.js · build-site.js
 AGENT.md       the contract every AI agent follows
 adapters/      ready-made prompts: setup-profile, claude-scheduled-task, any-ai-tool
 ```
